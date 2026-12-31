@@ -1,20 +1,20 @@
 # Model routing for subagents
 
 Copy the [setup prompt](integration-prompt.md) into Codex, Claude, or ChatGPT.
-This example is inactive by default. It targets Codex agent files. If the
-assistant lacks project access, paste the relevant files into the chat.
+Choose Codex or Claude Code as the target client, regardless of which assistant
+guides you. Run setup separately for each client and save each change summary.
+The example is inactive until you apply your choices. If the assistant lacks
+project access, paste the relevant files into the chat.
 
-The assistant asks for your current Codex settings as needed and suggests a
-model and reasoning effort for each role and active skill. For example, you
-could reply with the following instructions.
+The assistant suggests a model and effort level for each role and active skill.
+For example, you could reply as follows.
 
 > Accept all suggestions with two exceptions. For content-editor, inherit the
 > model and set reasoning effort to low. For tdd, pin the currently selected
 > model and use high reasoning effort.
 
-Skills such as `tdd` and `diagnosing-bugs` share the settings of the backend
-subagent that runs them. If your preferences conflict, the assistant asks
-you to choose one configuration for that role.
+When two skills such as `tdd` and `diagnosing-bugs` share a backend agent,
+choose one configuration for that role. The prompts edit agent settings only.
 
 ## Example role assignments
 
@@ -30,6 +30,28 @@ you to choose one configuration for that role.
 | security-reviewer | Perform an explicitly requested security review | High-capability | high |
 
 “Fast” and “High-capability” describe the models you can choose.
+## Client settings
+
+Paths are relative to the project root. Keep shared role instructions in
+`.github/agents/` and preserve references to them in each client file.
+
+### Claude Code
+
+In `.claude/agents/<role>.md`, edit the YAML frontmatter between the opening
+and closing `---` lines. For example, add these fields alongside the existing
+`name` and `description` when the client supports them.
+
+```yaml
+model: inherit
+effort: medium
+```
+
+Use `inherit` for the parent model or choose an available alias or model ID.
+Omit `effort` for the client default. Check support for the selected model
+and installed version. [Claude Code subagents](https://code.claude.com/docs/en/sub-agents)
+
+### Codex
+
 The [TOML template](roles.toml) sets only reasoning effort. Each section
 names a file under `.codex/agents/`. Copy only the fields below the section
 heading into the corresponding file before `developer_instructions`.
@@ -43,7 +65,7 @@ subagent uses its own settings. A separate architecture review by
 `technical-lead` can use another model. Selecting a role alone does not
 start a subagent.
 
-Without overrides, Codex applies its subagent defaults, typically the main
+In Codex, without overrides, the client applies its subagent defaults, typically the main
 agent’s settings. Check which reasoning levels your model supports.
 [Codex documentation](https://developers.openai.com/codex/subagents/)
 
