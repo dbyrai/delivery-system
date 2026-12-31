@@ -115,8 +115,8 @@ Reducing unnecessary context is a goal, not a guarantee for a particular context
 
 ## Optional Integration Add-ons
 
-The [Codex model routing example](addons/codex-model-routing/README.md) shows how
-to assign models and reasoning effort to delegated roles.
+The [model routing example](addons/model-routing/README.md) shows how
+to assign models and reasoning effort to delegated roles in Codex.
 
 Use the [add-on guide](addons/README.md) to select Jira, Confluence, GitHub Projects,
 or GitLab adapters and a copyable AI adaptation prompt. Setup configures and

@@ -1,5 +1,5 @@
-# Beispielwerte für die Einrichtung. Optional pro Abschnitt ergänzen:
-# model = "<verfügbare Modell-ID>"
+# Example settings. Optionally add a model to each section:
+# model = "<available-model-id>"
 
 [project-manager]
 model_reasoning_effort = "medium"

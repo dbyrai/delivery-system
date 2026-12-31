@@ -19,7 +19,7 @@ and setup/removal prompts. It requires no external Manus API.
 
 | Add-on | Intended use | Start here |
 | --- | --- | --- |
-| Codex model routing | Configure models and reasoning effort per subagent | [Example template](codex-model-routing/README.md) |
+| Model routing | Configure models and reasoning effort per Codex subagent | [Example template](model-routing/README.md) |
 | Matt Pocock skills | Apply selected debugging, TDD, and decision-clarification methods | [Matt Pocock skills](mattpocock-skills/README.md) |
 | Security | Activate review methods for application code and infrastructure | [Security](security/README.md) |
 | Manus | Use Manus with GitHub for existing or new projects and approved spec/task execution | [Manus](manus/README.md) |
