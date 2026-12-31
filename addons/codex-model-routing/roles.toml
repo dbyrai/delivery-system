@@ -1,0 +1,26 @@
+# Beispielwerte für die Einrichtung. Optional pro Abschnitt ergänzen:
+# model = "<verfügbare Modell-ID>"
+
+[project-manager]
+model_reasoning_effort = "medium"
+
+[content-editor]
+model_reasoning_effort = "low"
+
+[backend-developer]
+model_reasoning_effort = "medium"
+
+[frontend-developer]
+model_reasoning_effort = "medium"
+
+[qa-engineer]
+model_reasoning_effort = "high"
+
+[devops-engineer]
+model_reasoning_effort = "high"
+
+[technical-lead]
+model_reasoning_effort = "high"
+
+[security-reviewer]
+model_reasoning_effort = "high"
