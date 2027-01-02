@@ -1,26 +1,33 @@
-# Example settings. Optionally add a model to each section:
-# model = "<available-model-id>"
+# Replace each commented example with an approved client model ID.
 
 [project-manager]
+# model = "<project-manager-model-id>"
 model_reasoning_effort = "medium"
 
 [content-editor]
+# model = "<content-editor-model-id>"
 model_reasoning_effort = "low"
 
 [backend-developer]
+# model = "<backend-developer-model-id>"
 model_reasoning_effort = "medium"
 
 [frontend-developer]
+# model = "<frontend-developer-model-id>"
 model_reasoning_effort = "medium"
 
 [qa-engineer]
+# model = "<qa-engineer-model-id>"
 model_reasoning_effort = "high"
 
 [devops-engineer]
+# model = "<devops-engineer-model-id>"
 model_reasoning_effort = "high"
 
 [technical-lead]
+# model = "<technical-lead-model-id>"
 model_reasoning_effort = "high"
 
 [security-reviewer]
+# model = "<security-reviewer-model-id>"
 model_reasoning_effort = "high"

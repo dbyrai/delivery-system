@@ -10,27 +10,51 @@ Read the project rules, shared role guidance in .github/agents/, and existing
 agent files for the selected client only. For Codex, read .codex/agents/*.toml
 and addons/model-routing/roles.toml as an example. For Claude Code, read
 .claude/agents/*.md and use the example table in addons/model-routing/README.md.
-Identify active skills from the project
-integrations and ask which additional skills I want to include. If you lack
+Use existing client files as the role inventory. Skip missing example roles
+and report them once. Include only verified active project skills and skills
+I explicitly request. Ignore illustrative skill names. If none are confirmed,
+continue directly to model selection without asking for a skill list. If you lack
 project access, ask for the relevant file excerpts and skill names.
 
 2. Check the current model and reasoning effort in the selected client
-and identify the available models and effort levels. If you cannot see them,
-ask for the current selection and available options as text or a screenshot.
-Distinguish your own chat model from the model selected in the target client. Never guess
-model IDs. Offer inheritance when the current selection is unknown.
+and identify the available models and effort levels. Distinguish the target
+client's active selection from its configured defaults and your own chat model.
+Never guess model IDs. If the active selection is unknown, show any verified
+defaults and offer a choice: use those defaults for recommendations, inherit
+both settings, or provide the selection as text or a screenshot. Ask only
+for missing information. When defaults are available, offer this sample reply:
 
-3. Show one row per role and one per individual skill. Include the task,
-responsible role, current settings, proposed model, reasoning effort, and a
-brief rationale. Start with the currently selected model. Consider existing
-overrides, example values, complexity, and risk. When the available models'
-capabilities are known, suggest a fast model for content edits and a highly
-capable model for architecture or security reviews. Flag compatibility
-questions and follow the project's delegation rules.
+“Use the configured defaults as the baseline. Recommend a model and reasoning
+effort for each existing role. Skip missing roles and skills for this run.
+Wait for my approval before editing any files.”
 
-4. Ask which model and reasoning effort I want for each row. Accept a single
-answer such as “accept all suggestions” or individual choices such as
-“tdd: pin the current model, high” and “content-editor: inherit both”.
+Use the actual project role count and verified default values when presenting
+the example. Choosing a baseline alone does not authorize file edits.
+
+3. Build a role-specific model routing plan. Use the baseline for comparison.
+Read model descriptions from the selected client's catalog when available.
+Map routine edits to a lightweight candidate, planning and implementation
+to a general-purpose candidate, and architecture, regression analysis and
+high-risk operations to a deep-review candidate. Adjust for actual tasks.
+
+If the catalog lists only IDs and effort levels, propose a trial mapping
+using distinct compatible IDs from my list. Label it experimental. Explain
+the task each candidate will be tested on. Never infer speed, cost or quality
+from model names. For a mixed workload with multiple compatible models,
+propose at least two distinct pinned IDs unless I requested inheritance.
+If only one model is available, explain the constraint. If IDs are unknown,
+ask for the model list before proposing assignments.
+
+Show one row per existing role and included skill with task, responsible role,
+current settings, proposed exact model ID, binding, supported effort and rationale.
+Use explicit model pins by default. Offer inheritance as an opt-in alternative.
+Respect my existing choices and delegation rules. Flag unsupported combinations.
+
+4. Summarize the exact model and effort changes by file. Provide a copyable
+approval reply using the actual proposed IDs, roles and effort values. Group
+roles with identical settings. Wait for approval before writing. Accept
+“accept all suggestions” or individual overrides such as “content-editor:
+inherit both”. Apply approved pins even when the ID matches today's default.
 Distinguish fixed IDs, dynamic inheritance, and keeping existing settings.
 Explain that skills running in one agent share its settings. If two skills
 in one role need different settings, ask me to choose shared settings or
